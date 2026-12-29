@@ -1,6 +1,13 @@
 import java.util.*;
 class numberGrouping{
 	
+	public static boolean IsValid(int num){
+		if(num <= 0){
+			return true;
+		}
+		return false;
+	}
+	
 	public static boolean IsDuplicate(int num, int[] ar){
 		for(int i=0; i<ar.length; i++){
 			if(ar[i] == num){
@@ -29,6 +36,9 @@ class numberGrouping{
 			if(num == -1){
 				break;
 			}
+			if(IsValid(num)){
+				System.out.println(num + " is invalid, try again...");
+			}else 
 			if(IsDuplicate(num, ar)){
 				System.out.println(num + " is duplicate, try again...");
 			}else{
