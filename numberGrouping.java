@@ -1,6 +1,15 @@
 import java.util.*;
 class numberGrouping{
 	
+	public static boolean IsDuplicate(int num, int[] ar){
+		for(int i=0; i<ar.length; i++){
+			if(ar[i] == num){
+				return true;
+			}
+		}
+		return false;
+	}
+	
 	public static int[] extendsAr(int[] ar){
 		int temp[] = new int[ar.length+1];
 		for(int i=0; i<ar.length; i++){
@@ -20,8 +29,12 @@ class numberGrouping{
 			if(num == -1){
 				break;
 			}
-			ar = extendsAr(ar);
-			ar[ar.length-1] = num;
+			if(IsDuplicate(num, ar)){
+				System.out.println(num + " is duplicate, try again...");
+			}else{
+				ar = extendsAr(ar);
+				ar[ar.length-1] = num;
+			}
 		}
 		System.out.print(Arrays.toString(ar));
 	}
