@@ -2,7 +2,12 @@ import java.util.*;
 class numberGrouping{
 	
 	public static int checkDigitsLength(int num){
-		return Integer.toString(num).length();
+		int count = 0;
+		while(num != 0){
+			num = num/10;
+			count++;
+		}
+		return count;
 	}
 	
 	public static boolean DigitLengthIsEqual(int length, int[][] ar){
@@ -80,6 +85,16 @@ class numberGrouping{
 					int[] temp = ar[i];
 					ar[i] = ar[i+1];
 					ar[i+1] = temp;
+				}
+			}
+		}
+		
+		for(int i=0; i<ar.length; i++){
+			for(int j=0; j<ar[i].length-1; j++){
+				if(ar[i][j]>ar[i][j+1]){
+					int temp = ar[i][j];
+					ar[i][j] = ar[i][j+1];
+					ar[i][j+1] = temp;
 				}
 			}
 		}
