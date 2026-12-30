@@ -1,13 +1,6 @@
 import java.util.*;
 class numberGrouping{
 	
-/*	public static boolean IsValid(int num){
-		if(num <= 0){
-			return true;
-		}
-		return false;
-	}*/
-	
 	public static int checkDigitsLength(int num){
 		return Integer.toString(num).length();
 	}
@@ -59,7 +52,7 @@ class numberGrouping{
 		for(int i=0; i<ar.length; i++){
 			int length = checkDigitsLength(ar[i][0]);
 			name[i] = length;
-			System.out.print(name[i] + " digits  ");
+			System.out.print(name[i] + " digits          ");
 			for(int j=0; j<ar[i].length; j++){
 				System.out.print(ar[i][j] + "\t");
 			}
@@ -78,6 +71,13 @@ class numberGrouping{
 		return false;
 	}
 	
+	public static boolean IsValid(int num){
+		if(num <= 0){
+			return true;
+		}
+		return false;
+	}
+	
 	public static void main(String[] args){
 		Scanner input = new Scanner(System.in);
 		
@@ -90,17 +90,21 @@ class numberGrouping{
 			if(num == -1){
 				break;
 			}
-			if(IsDuplicate(num, ar)){
-				System.out.println( num + "is duplicate, try again...");
+			if(IsValid(num)){
+				System.out.println("Invalid input, try again...");
 			}else{
-				int findIndex = find(num, ar);
-			
-				if(findIndex == -1){
-					ar = extendsRefArray(ar);
-					ar[ar.length-1] = new int[]{num};
+				if(IsDuplicate(num, ar)){
+					System.out.println( num + " is duplicate, try again...");
 				}else{
-					ar[findIndex] = extendsValuArray(ar[findIndex]);
-					ar[findIndex][ar[findIndex].length-1] = num;
+					int findIndex = find(num, ar);
+			
+					if(findIndex == -1){
+						ar = extendsRefArray(ar);
+						ar[ar.length-1] = new int[]{num};
+					}else{
+						ar[findIndex] = extendsValuArray(ar[findIndex]);
+						ar[findIndex][ar[findIndex].length-1] = num;
+					}
 				}
 			}
 		}
