@@ -6,17 +6,6 @@ class numberGrouping{
 			return true;
 		}
 		return false;
-	}
-	
-	public static boolean IsDuplicate(int num, int[][] ar){
-		for(int i=0; i<ar.length; i++){
-			for(int j=0; j<ar[i].length; j++){
-				if(ar[i][j] == num){
-					return true;
-				}
-			}
-		}
-		return false;
 	}*/
 	
 	public static int checkDigitsLength(int num){
@@ -66,12 +55,27 @@ class numberGrouping{
 		System.out.println("--------------------------------------------------------------------------------");
 		System.out.println("                        Print Results (Insertion Order)"                         );
 		System.out.println("--------------------------------------------------------------------------------");
+		int[] name = new int[ar.length];
 		for(int i=0; i<ar.length; i++){
+			int length = checkDigitsLength(ar[i][0]);
+			name[i] = length;
+			System.out.print(name[i] + " digits  ");
 			for(int j=0; j<ar[i].length; j++){
 				System.out.print(ar[i][j] + "\t");
 			}
 			System.out.println();
 		}
+	}
+	
+	public static boolean IsDuplicate(int num, int[][] ar){
+		for(int i=0; i<ar.length; i++){
+			for(int j=0; j<ar[i].length; j++){
+				if(ar[i][j] == num){
+					return true;
+				}
+			}
+		}
+		return false;
 	}
 	
 	public static void main(String[] args){
@@ -86,14 +90,18 @@ class numberGrouping{
 			if(num == -1){
 				break;
 			}
-			int findIndex = find(num, ar);
-			
-			if(findIndex == -1){
-				ar = extendsRefArray(ar);
-				ar[ar.length-1] = new int[]{num};
+			if(IsDuplicate(num, ar)){
+				System.out.println( num + "is duplicate, try again...");
 			}else{
-				ar[findIndex] = extendsValuArray(ar[findIndex]);
-				ar[findIndex][ar[findIndex].length-1] = num;
+				int findIndex = find(num, ar);
+			
+				if(findIndex == -1){
+					ar = extendsRefArray(ar);
+					ar[ar.length-1] = new int[]{num};
+				}else{
+					ar[findIndex] = extendsValuArray(ar[findIndex]);
+					ar[findIndex][ar[findIndex].length-1] = num;
+				}
 			}
 		}
 		
