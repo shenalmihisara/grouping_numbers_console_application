@@ -44,22 +44,6 @@ class numberGrouping{
 		return temp;
 	}
 	
-	public static void printArrayInsertionOrder(int[][] ar){
-		System.out.println("--------------------------------------------------------------------------------");
-		System.out.println("                        Print Results (Insertion Order)"                         );
-		System.out.println("--------------------------------------------------------------------------------");
-		int[] name = new int[ar.length];
-		for(int i=0; i<ar.length; i++){
-			int length = checkDigitsLength(ar[i][0]);
-			name[i] = length;
-			System.out.print(name[i] + " digits          ");
-			for(int j=0; j<ar[i].length; j++){
-				System.out.print(ar[i][j] + "\t");
-			}
-			System.out.println();
-		}
-	}
-	
 	public static boolean IsDuplicate(int num, int[][] ar){
 		for(int i=0; i<ar.length; i++){
 			for(int j=0; j<ar[i].length; j++){
@@ -76,6 +60,56 @@ class numberGrouping{
 			return true;
 		}
 		return false;
+	}
+	
+	public static void sortArray(int[][] ar, int[] nameAr){
+		System.out.println("-----------------------------");
+		
+		for(int j=0; j<nameAr.length-1; j++){
+			for(int i=0; i<nameAr.length-1; i++){
+				if(nameAr[i]>nameAr[i+1]){
+					int temp = nameAr[i];
+					nameAr[i] = nameAr[i+1];
+					nameAr[i+1] = temp;
+				}
+			}
+		}
+		
+		for(int j=0; j<ar.length-1; j++){
+			for(int i=0; i<ar.length-1; i++){
+				if(ar[i][0]>ar[i+1][0]){
+					int[] temp = ar[i];
+					ar[i] = ar[i+1];
+					ar[i+1] = temp;
+				}
+			}
+		}
+		
+		for(int i=0; i<ar.length; i++){
+			System.out.print(nameAr[i] + " digits          ");
+			for(int j=0; j<ar[i].length; j++){
+				System.out.print(ar[i][j] + "\t");
+			}
+			System.out.println();
+		}
+	}
+	
+	public static void printArray(int[][] ar){
+		System.out.println("--------------------------------------------------------------------------------");
+		System.out.println("                        Print Results (Insertion Order)"                         );
+		System.out.println("--------------------------------------------------------------------------------");
+		int[] name = new int[ar.length];
+		for(int i=0; i<ar.length; i++){
+			int length = checkDigitsLength(ar[i][0]);
+			name[i] = length;
+			System.out.print(name[i] + " digits          ");
+			for(int j=0; j<ar[i].length; j++){
+				System.out.print(ar[i][j] + "\t");
+			}
+			System.out.println();
+		}
+		
+		sortArray(ar, name);
 	}
 	
 	public static void main(String[] args){
@@ -109,6 +143,6 @@ class numberGrouping{
 			}
 		}
 		
-		printArrayInsertionOrder(ar);
+		printArray(ar);
 	}
 }
