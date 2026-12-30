@@ -62,8 +62,7 @@ class numberGrouping{
 		return false;
 	}
 	
-	public static void sortArray(int[][] ar, int[] nameAr){
-		System.out.println("-----------------------------");
+	public static void PrintsortedArray(int[][] ar, int[] nameAr){
 		
 		for(int j=0; j<nameAr.length-1; j++){
 			for(int i=0; i<nameAr.length-1; i++){
@@ -85,6 +84,10 @@ class numberGrouping{
 			}
 		}
 		
+		System.out.println();
+		System.out.println("--------------------------------------------------------------------------------");
+		System.out.println("                              Print Sorted Results                              ");
+		System.out.println("--------------------------------------------------------------------------------");
 		for(int i=0; i<ar.length; i++){
 			System.out.print(nameAr[i] + " digits          ");
 			for(int j=0; j<ar[i].length; j++){
@@ -94,7 +97,7 @@ class numberGrouping{
 		}
 	}
 	
-	public static void printArray(int[][] ar){
+	public static void printInsertionOrderArray(int[][] ar){
 		System.out.println("--------------------------------------------------------------------------------");
 		System.out.println("                        Print Results (Insertion Order)"                         );
 		System.out.println("--------------------------------------------------------------------------------");
@@ -109,7 +112,7 @@ class numberGrouping{
 			System.out.println();
 		}
 		
-		sortArray(ar, name);
+		PrintsortedArray(ar, name);
 	}
 	
 	public static void main(String[] args){
@@ -143,6 +146,6 @@ class numberGrouping{
 			}
 		}
 		
-		printArray(ar);
+		printInsertionOrderArray(ar);
 	}
 }
